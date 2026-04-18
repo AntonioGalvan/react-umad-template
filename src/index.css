@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-primary: #4361ee;
+  --color-secondary: #7b8cff;
+  --color-complementary: #e8ecff;
+  --color-tertiary: #1a1f36;
+  --color-border: rgba(67, 97, 238, 0.1);
+  --color-muted: #7c839e;
+  --color-surface-alt: #eef1ff;
+
+  --bg-default: #f0f2f8;
+  --text-default: var(--color-tertiary);
+  --title-default: var(--color-tertiary);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-default);
+  color: var(--text-default);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--title-default);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+p,
+span,
+li,
+label,
+small,
+strong,
+em,
+a,
+button,
+input,
+textarea,
+select {
+  color: var(--text-default);
+}
+
+p {
+  color: var(--color-muted);
+}
+
+strong {
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0.6rem 1.15rem;
+  font-weight: 600;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  background: var(--color-secondary);
+  box-shadow: 0 4px 14px rgba(67, 97, 238, 0.25);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
