@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Article from '../components/Article/Article'
 import './pages.css'
 
 const Posts = () => {
@@ -15,6 +16,7 @@ const Posts = () => {
       try {
         // fetch hace una peticion HTTP GET a esta URL y devuelve una Promesa.
         // Al resolver, obtenemos un objeto Response con metadatos de la respuesta.
+        //Await hace que el codigo espere hasta que la promesa se resuelva y asigna el resultado a response.
         const response = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=10')
 
         // response trae datos como:
@@ -28,8 +30,9 @@ const Posts = () => {
           throw new Error('No se pudieron obtener los posts')
         }
 
-        // response.json() lee el body y lo convierte de JSON a objeto/array de JavaScript.
+        // response.json() lee el stream de bytes del body y lo convierte de JSON a objeto/array de JavaScript.
         // Tambien devuelve una Promesa, por eso usamos await.
+        //Una promesa es un objeto que representa la eventual finalización (o falla) de una operación asincrónica y su valor resultante.
         const data = await response.json()
         setPosts(data)
       } catch (err) {
@@ -55,11 +58,12 @@ const Posts = () => {
       {!loading && !error && (
         <div className="grid-cards">
           {posts.map((post) => (
-            <article key={post.id} className="card">
-              <span className="card__tag">Post #{post.id}</span>
-              <h2 className="card__title">{post.title}</h2>
-              <p className="card__text">{post.body}</p>
-            </article>
+            <Article
+              key={post.id}
+              tag={`Post #${post.id}`}
+              title={post.title}
+              text={post.body}
+            />
           ))}
         </div>
       )}
