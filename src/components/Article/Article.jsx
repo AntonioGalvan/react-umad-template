@@ -1,4 +1,4 @@
-import './Article.css'
+// TODO: Importar Article.css
 
 const Article = ({ tag, title, text, className = '' }) => {
   const articleClassName = className ? `card ${className}` : 'card'
